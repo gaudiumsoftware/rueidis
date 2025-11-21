@@ -721,6 +721,16 @@ func (m *RedisMessage) IsString() bool {
 	return m.typ == typeBlobString || m.typ == typeSimpleString
 }
 
+// IsSimpleString check if the message is a redis simple string response
+func (m *RedisMessage) IsSimpleString() bool {
+	return m.typ == typeSimpleString
+}
+
+// IsBulkString check if the message is a redis bulk string response
+func (m *RedisMessage) IsBulkString() bool {
+	return m.typ == typeBlobString
+}
+
 // IsBool check if the message is a redis RESP3 bool response
 func (m *RedisMessage) IsBool() bool {
 	return m.typ == typeBool
